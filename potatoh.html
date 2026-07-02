@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Cherry Mae 🎮</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14142B;
+    --plum:#241B3D;
+    --plum-edge:#392A5C;
+    --lilac:#A594F9;
+    --coral:#FF6F91;
+    --gold:#FFC857;
+    --paper:#FFF3E4;
+    --ink-on-paper:#3A2A55;
+    --pixel: 'Press Start 2P', monospace;
+    --display: 'Fraunces', serif;
+    --body: 'Nunito', sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:#EDEAFB;
+    font-family:var(--body);
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+  button{ font-family:var(--body); cursor:pointer; }
+  button:focus-visible, .heart-btn:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- starfield backdrop ---------- */
+  .stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, #ffffff88 0%, transparent 60%),
+      radial-gradient(2px 2px at 80% 10%, #ffffff66 0%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 60% 70%, #ffffff55 0%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 30% 80%, #ffffff77 0%, transparent 60%),
+      radial-gradient(2px 2px at 90% 60%, #ffffff44 0%, transparent 60%),
+      radial-gradient(1px 1px at 45% 40%, #ffffff99 0%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 15% 55%, #ffffff55 0%, transparent 60%);
+    background-repeat:repeat;
+    background-size:600px 600px;
+    opacity:0.6;
+  }
+
+  section{ position:relative; z-index:1; padding:100px 24px; max-width:900px; margin:0 auto; }
+
+  .eyebrow{
+    font-family:var(--pixel);
+    font-size:10px;
+    letter-spacing:1px;
+    color:var(--gold);
+    display:inline-block;
+    margin-bottom:18px;
+    line-height:1.8;
+  }
+
+  /* ---------- hero ---------- */
+  #hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding-top:60px; padding-bottom:60px;
+  }
+  .hero-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem, 8vw, 5rem);
+    margin:0 0 12px;
+    background:linear-gradient(180deg, #fff, var(--lilac));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    font-size:1.05rem;
+    color:#C9C2EE;
+    max-width:420px;
+    margin:0 auto;
+  }
+  .scroll-cue{
+    margin-top:60px;
+    font-family:var(--pixel);
+    font-size:10px;
+    color:var(--lilac);
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+
+  /* ---------- level cards ---------- */
+  .levels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  @media (max-width:640px){ .levels{ grid-template-columns:1fr; } }
+  .level-card{
+    background:var(--plum);
+    border:2px solid var(--plum-edge);
+    border-radius:18px;
+    padding:32px 24px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .level-num{
+    font-family:var(--display);
+    font-size:3.2rem;
+    font-weight:600;
+    color:var(--coral);
+    margin:6px 0;
+  }
+  .level-label{
+    font-family:var(--pixel);
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+  .level-note{ color:#C9C2EE; font-size:0.92rem; }
+  .cake{
+    position:relative;
+    margin:22px auto 6px;
+    width:70px; height:70px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cake-body{ font-size:2.6rem; }
+  .flame{
+    position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+    font-size:1.1rem;
+    cursor:pointer;
+    animation:flicker 1.2s ease-in-out infinite;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .flame.out{ opacity:0; transform:translateX(-50%) scale(0.4); }
+  @keyframes flicker{ 0%,100%{ transform:translateX(-50%) rotate(-3deg);} 50%{ transform:translateX(-50%) rotate(3deg);} }
+  .cake-hint{ font-family:var(--pixel); font-size:8px; color:var(--lilac); margin-top:6px; line-height:1.4; }
+
+  h2.section-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    margin:0 0 30px;
+    text-align:center;
+  }
+
+  /* ---------- quest log ---------- */
+  .quest-card{
+    background:var(--plum);
+    border:2px dashed var(--lilac);
+    border-radius:18px;
+    padding:36px 28px;
+    text-align:center;
+  }
+  .quest-count{
+    font-family:var(--pixel);
+    font-size:10px;
+    color:var(--lilac);
+    margin-bottom:18px;
+  }
+  .quest-text{
+    font-family:var(--display);
+    font-size:clamp(1.2rem,3vw,1.6rem);
+    min-height:100px;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 8px;
+  }
+  .quest-controls{ margin-top:24px; }
+  .pixel-btn{
+    font-family:var(--pixel);
+    font-size:11px;
+    background:var(--coral);
+    color:#2A0F1D;
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    box-shadow:0 4px 0 #B8425E;
+    transition:transform .1s ease;
+  }
+  .pixel-btn:active{ transform:translateY(4px); box-shadow:0 0 0 #B8425E; }
+  .pixel-btn.secondary{
+    background:var(--lilac);
+    color:#241B3D;
+    box-shadow:0 4px 0 #6E5BC4;
+  }
+  .pixel-btn.secondary:active{ box-shadow:0 0 0 #6E5BC4; }
+
+  /* ---------- distance ---------- */
+  .map{
+    position:relative;
+    height:140px;
+    margin:40px 0 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .node{ text-align:center; z-index:2; }
+  .node-dot{
+    width:22px; height:22px; border-radius:50%;
+    background:var(--gold);
+    margin:0 auto 10px;
+    box-shadow:0 0 0 6px rgba(255,200,87,0.15);
+  }
+  .node-label{ font-family:var(--pixel); font-size:10px; color:#EDEAFB; }
+  .node-sub{ font-family:var(--body); font-size:0.8rem; color:#C9C2EE; margin-top:4px; }
+  .hug-counter{ font-family:var(--pixel); font-size:9px; color:var(--gold); margin-top:14px; min-height:14px; }
+  .dashed-line{
+    position:absolute;
+    top:50%; left:11%; right:11%;
+    border-top:3px dashed var(--lilac);
+    transform:translateY(-11px);
+  }
+  .heart-travel{
+    position:absolute; top:50%; left:11%;
+    transform:translate(-50%,-50%);
+    font-size:1.3rem;
+    opacity:0;
+    pointer-events:none;
+  }
+  .heart-travel.go{
+    animation:travel 1.8s ease-in-out forwards;
+  }
+  @keyframes travel{
+    0%{ left:11%; opacity:1; transform:translate(-50%,-50%) scale(0.8); }
+    50%{ transform:translate(-50%,-70%) scale(1.1); }
+    100%{ left:89%; opacity:1; transform:translate(-50%,-50%) scale(0.8); }
+  }
+  .distance-text{
+    text-align:center;
+    color:#C9C2EE;
+    max-width:560px;
+    margin:20px auto 30px;
+    line-height:1.7;
+  }
+  .hug-wrap{ text-align:center; }
+
+  /* ---------- letter ---------- */
+  #letter{ padding-top:60px; padding-bottom:60px; }
+  .envelope-wrap{ display:flex; justify-content:center; }
+  .envelope{
+    position:relative;
+    width:180px; height:120px;
+    background:linear-gradient(135deg, var(--lilac), var(--coral));
+    border-radius:10px;
+    cursor:pointer;
+    display:flex; align-items:flex-end; justify-content:center;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+    transition:transform .25s ease;
+  }
+  .envelope:hover{ transform:translateY(-4px) scale(1.02); }
+  .envelope-flap{
+    position:absolute; top:0; left:0; right:0;
+    height:0; width:0; border-left:90px solid transparent; border-right:90px solid transparent;
+    border-top:70px solid var(--plum-edge);
+    margin:0 auto;
+  }
+  .envelope-seal{
+    position:relative; z-index:2;
+    font-size:1.6rem;
+    margin-bottom:-14px;
+    animation:pulse-seal 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse-seal{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.15);} }
+  .envelope-label{
+    position:absolute; bottom:-30px;
+    font-family:var(--pixel); font-size:9px; color:var(--lilac);
+    width:100%; text-align:center;
+  }
+  .envelope-wrap.opened{ display:none; }
+  .paper{
+    background:var(--paper);
+    color:var(--ink-on-paper);
+    border-radius:14px;
+    padding:48px clamp(24px,6vw,64px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+    font-family:var(--display);
+    font-size:1.12rem;
+    line-height:1.85;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    padding-top:0; padding-bottom:0;
+    transition:max-height .8s ease, opacity .8s ease, padding .8s ease;
+  }
+  .paper.open{
+    max-height:3000px;
+    opacity:1;
+    padding-top:48px; padding-bottom:48px;
+    margin-top:40px;
+  }
+  .paper p{ margin:0 0 20px; }
+  .signoff{ margin-top:10px; font-style:italic; }
+
+  /* ---------- outro ---------- */
+  #outro{
+    text-align:center;
+    padding-bottom:140px;
+  }
+  .outro-msg{
+    font-family:var(--display);
+    font-size:clamp(1.4rem,4vw,2.1rem);
+    max-width:620px;
+    margin:26px auto 0;
+    color:var(--gold);
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .outro-msg.show{ opacity:1; transform:translateY(0); }
+
+  .sunflower-stage{
+    margin-top:50px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity .8s ease, max-height .8s ease;
+  }
+  .sunflower-stage.show{
+    opacity:1;
+    max-height:900px;
+  }
+  .sunflower-field{
+    position:relative;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 50% 40%, rgba(255,200,87,0.14), transparent 65%);
+    border-radius:20px;
+    margin-top:30px;
+  }
+  .sunflower{
+    font-size:4.2rem;
+    transform-origin:50% 65%;
+    transition:transform .15s ease-out;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,0.4));
+  }
+  .sunflower-msg{
+    font-family:var(--pixel);
+    font-size:10px;
+    color:var(--lilac);
+    text-align:center;
+    margin-top:18px;
+  }
+  .sunflower-caption{
+    text-align:center;
+    color:#EDEAFB;
+    max-width:560px;
+    margin:20px auto 0;
+    line-height:1.8;
+    font-size:1rem;
+  }
+
+  /* ---------- upgraded arcade canvas wrapper ---------- */
+  .game-stage{
+    margin-top:70px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity .8s ease, max-height .8s ease;
+  }
+  .game-stage.show{
+    opacity:1;
+    max-height:1000px;
+  }
+  .game-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.3rem,3.4vw,1.7rem);
+    margin:0 0 14px;
+  }
+  .canvas-container {
+    display: inline-block;
+    position: relative;
+    border-radius: 16px;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--coral), var(--lilac));
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+  }
+  #gameCanvas{
+    background: linear-gradient(180deg, #241B3D 0%, #0A0714 100%);
+    border-radius:12px;
+    display: block;
+    touch-action:none;
+    max-width:100%;
+  }
+  .game-score{
+    font-family:var(--pixel);
+    font-size:11px;
+    color:var(--gold);
+    margin-top:16px;
+  }
+  .game-msg{
+    font-family:var(--pixel);
+    font-size:9px;
+    color:var(--lilac);
+    margin-top:10px;
+    min-height:12px;
+  }
+
+  .confetti-piece{
+    position:fixed;
+    top:-10px;
+    width:8px; height:14px;
+    z-index:5;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(105vh) rotate(600deg); opacity:0.9; }
+  }
+
+  footer{
+    text-align:center;
+    padding:30px;
+    font-family:var(--pixel);
+    font-size:9px;
+    color:#6E5BC4;
+    position:relative; z-index:1;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<section id="hero">
+  <span class="eyebrow">PLAYER 2 HAS JOINED THE PARTY</span>
+  <h1 class="hero-title">Cherry&nbsp;Mae,</h1>
+  <p class="hero-sub">a little something built just for you — from Maki. Keep scrolling, potatoh.</p>
+  <div class="scroll-cue">▼ SCROLL ▼</div>
+</section>
+
+<section id="levels">
+  <div class="levels">
+    <div class="level-card">
+      <div>
+        <div class="level-label">LEVEL COMPLETE</div>
+        <div class="level-num">02</div>
+        <div class="level-label" style="color:#EDEAFB;">MONTHS TOGETHER</div>
+      </div>
+      <p class="level-note">Same distance, same you, same me. Two months down, langga — still my favorite level so far.</p>
+    </div>
+    <div class="level-card">
+      <div>
+        <div class="level-label">BOSS BATTLE UNLOCKED</div>
+        <div class="level-num" style="font-size:2.2rem;">JULY&nbsp;3</div>
+        <div class="level-label" style="color:#EDEAFB;">HAPPY BIRTHDAY</div>
+      </div>
+      <p class="level-note">The most important patch note of the year: the day you were born, potatoh.</p>
+      
+      <div id="cakeSection">
+        <div class="cake" id="cake">
+          <span class="flame" id="flame">🔥</span>
+          <div class="cake-body">🎂</div>
+        </div>
+        <div class="cake-hint" id="cakeHint">tap the candle and make a wish</div>
+      </div>
+
+      <!-- Boss Game Container -->
+      <div id="bossGameContainer" style="display:none; margin-top:15px;">
+        <canvas id="bossCanvas" width="260" height="220" style="background:#1B1338; border:2px solid var(--coral); border-radius:12px; touch-action:none; max-width:100%;"></canvas>
+        <div id="bossGameMsg" class="cake-hint">HOLD & SLIDE TO SHOOT LOVE!</div>
+      </div>
+      <button class="pixel-btn" id="startBossBtn" style="font-size:9px; padding:10px 14px; margin-top:14px; width:100%;">START BOSS BATTLE ⚔️</button>
+    </div>
+  </div>
+</section>
+
+<section id="quest">
+  <h2 class="section-title">Quest Log: Reasons I Adore You</h2>
+  <div class="quest-card">
+    <div class="quest-count" id="questCount">REASON 1 / 7</div>
+    <div class="quest-text" id="questText">Your smile. Genuinely. It's unfair how much power it has over me.</div>
+    <div class="quest-controls">
+      <button class="pixel-btn" id="nextReason">NEXT REASON →</button>
+    </div>
+  </div>
+</section>
+
+<section id="distance">
+  <h2 class="section-title">Two Players, One Map</h2>
+  <div class="map">
+    <div class="node">
+      <div class="node-dot" style="background:var(--coral);"></div>
+      <div class="node-label">MINDANAO</div>
+      <div class="node-sub">Maki</div>
+    </div>
+    <div class="dashed-line"></div>
+    <span class="heart-travel" id="travelHeart">💛</span>
+    <div class="node">
+      <div class="node-dot"></div>
+      <div class="node-label">VISAYAS</div>
+      <div class="node-sub">Cherry Mae</div>
+    </div>
+  </div>
+  <p class="distance-text" id="hugCounterText">Same country, different islands — one ferry ride and a few hundred kilometers standing between us. But every "good morning" and "good night" still lands exactly on time, every call still feels like home. I'm not counting the distance. I'm counting down to when there won't be any.</p>
+  <div class="hug-wrap">
+    <button class="pixel-btn secondary" id="sendHug">SEND A HUG ACROSS THE DISTANCE</button>
+    <div class="hug-counter" id="hugCounter"></div>
+  </div>
+</section>
+
+<section id="letter">
+  <h2 class="section-title">A Letter, No Skips Allowed</h2>
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">❤️</div>
+      <div class="envelope-label">TAP TO OPEN</div>
+    </div>
+  </div>
+  <div class="paper" id="paper">
+    <p>Happy Birthday, my Cherry Mae, my Langga, my Potatoh. 🎂❤️</p>
+    <p>Today is extra special because we're celebrating not only your birthday but also our 2nd monthsary. I know two months may seem short to some people, but for me, every single day with you has been one of the happiest parts of my life.</p>
+    <p>Even though I'm here in Mindanao and you're there in Visayas, you've never made me feel alone. Your love, your smile, your voice, and even your simple "good morning" and "good night" messages have become my comfort and my favorite part of every day.</p>
+    <p>On your birthday, I pray that God blesses you with good health, genuine happiness, strength, and success in everything you do. I hope He grants every dream in your heart because you deserve a life filled with love and beautiful moments.</p>
+    <p>I know LDR isn't always easy. There are days when I wish I could hold your hand, hug you when you're tired, surprise you with flowers, or simply celebrate this day by your side. But distance is only temporary. I believe that one day, all the waiting, missing each other, and late-night calls will lead us to the moment we've both been dreaming of — finally being together.</p>
+    <p>Thank you for choosing me, for loving me, for being patient with me, and for staying even when it's hard. I promise to keep loving you through every kilometer between us until the day there are no more goodbyes after every call.</p>
+    <p>Happy Birthday again, my beautiful Langga. Happy 2nd Monthsary, my Potatoh. No matter how far apart we are, my heart will always belong to you. I love you more than words can ever express, and I can't wait for the day I finally get to celebrate every special occasion right beside you.</p>
+    <p>I hope this message makes you smile as much as you make me smile every day. Happy Birthday, my palangga. Always and forever.</p>
+    <p class="signoff">— Maki</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2 class="section-title">Final Level</h2>
+  <button class="pixel-btn" id="openWish">OPEN BIRTHDAY WISH 🎁</button>
+  <p class="outro-msg" id="outroMsg">Happy 2nd monthsary and happiest birthday, Cherry Mae.<br>I love you, potatoh. — Maki</p>
+
+  <div class="sunflower-stage" id="sunflowerStage">
+    <div class="sunflower-field">
+      <div class="sunflower" id="sunflower">🌻</div>
+    </div>
+    <p class="sunflower-msg">Move your cursor — or your finger — anywhere. Watch what it does.</p>
+    <p class="sunflower-caption">A sunflower spends its whole life turning to face the sun, no matter where the sun moves. That's this flower, following you now. And that's been me since the day I met you, Cherry Mae — always turning toward wherever you are, Mindanao to Visayas and every distance after that. You're my sun, langga. Everything in me just naturally faces you.</p>
+  </div>
+
+  <div class="game-stage" id="gameStage">
+    <h3 class="game-title">Bonus Level: Ugalingan → Bacolod</h3>
+    <p class="distance-text" style="margin-top:0;">One more level unlocked. Tap, click, or hit space to send our message flying from Ugalingan to Bacolod, dodging every gap in between. However far you get, that's basically nothing compared to how far I'd go for you.</p>
+    <div style="display:flex;justify-content:center;">
+      <div class="canvas-container">
+        <canvas id="gameCanvas" width="320" height="440"></canvas>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <div class="game-score" id="gameScore">SCORE 0 · BEST 0</div>
+      <div class="game-msg" id="gameMsg">TAP THE CANVAS TO START</div>
+    </div>
+  </div>
+</section>
+
+<footer>MADE WITH 2 THUMBS AND 0 BUDGET — FOR CHERRY MAE</footer>
+
+<script>
+  document.getElementById('envelope').addEventListener('click', () => {
+    document.getElementById('envelopeWrap').classList.add('opened');
+    document.getElementById('paper').classList.add('open');
+  });
+
+  const flame = document.getElementById('flame');
+  const cakeHint = document.getElementById('cakeHint');
+  flame.addEventListener('click', () => {
+    if (flame.classList.contains('out')) return;
+    flame.classList.add('out');
+    cakeHint.textContent = 'wish sent. happy birthday, langga 🎉';
+  });
+
+  const reasons = [
+    "Your smile. Genuinely. It's unfair how much power it has over me.",
+    "The way you laugh mid-rant when you're mad at me — you try to stay mad, you never win.",
+    "Every single gaming session with you. Bad connection, laggy calls, still my favorite way to spend a night.",
+    "How you pull an all-nighter and video call me at 3am anyway — same timezone, zero excuse, and somehow that's still my favorite part of the day.",
+    "The way a 'good morning' from you can fix a bad day, even from hundreds of miles away.",
+    "How easy it is to be myself with you, even through a screen.",
+    "Loving you was the easiest thing I've ever done..."
+  ];
+  let idx = 0;
+  const questText = document.getElementById('questText');
+  const questCount = document.getElementById('questCount');
+  document.getElementById('nextReason').addEventListener('click', () => {
+    idx = (idx + 1) % reasons.length;
+    questText.textContent = reasons[idx];
+    questCount.textContent = `REASON ${idx + 1} / ${reasons.length}`;
+  });
+
+  const heart = document.getElementById('travelHeart');
+  const hugCounter = document.getElementById('hugCounter');
+  const hugEmojis = ['💛','💌','🫂','✨'];
+  let hugs = 0;
+  document.getElementById('sendHug').addEventListener('click', () => {
+    heart.textContent = hugEmojis[hugs % hugEmojis.length];
+    heart.classList.remove('go');
+    void heart.offsetWidth;
+    heart.classList.add('go');
+    hugs++;
+    hugCounter.textContent = hugs === 1 ? 'HUG DELIVERED ✓ (1 SENT)' : `HUG DELIVERED ✓ (${hugs} SENT)`;
+  });
+
+  document.getElementById('openWish').addEventListener('click', () => {
+    document.getElementById('outroMsg').classList.add('show');
+    const colors = ['#FF6F91', '#FFC857', '#A594F9', '#EDEAFB'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 5000);
+    }
+    setTimeout(() => document.getElementById('sunflowerStage').classList.add('show'), 500);
+    setTimeout(() => document.getElementById('gameStage').classList.add('show'), 900);
+  });
+
+  // ---------- interactive sunflower ----------
+  (() => {
+    const field = document.querySelector('.sunflower-field');
+    const sunflower = document.getElementById('sunflower');
+    if (!field || !sunflower) return;
+
+    function track(clientX, clientY){
+      const rect = field.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angle = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+      const tilt = Math.max(-40, Math.min(40, angle / 2.2));
+      sunflower.style.transform = `rotate(${tilt}deg)`;
+    }
+
+    field.addEventListener('mousemove', (e) => track(e.clientX, e.clientY));
+    field.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      if (t) track(t.clientX, t.clientY);
+    }, { passive: true });
+  })();
+
+  // ---------- IMPROVED bonus mini game: Ugalingan to Bacolod ----------
+  (() => {
+    const canvas = document.getElementById('gameCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const scoreEl = document.getElementById('gameScore');
+    const msgEl = document.getElementById('gameMsg');
+    const gameStage = document.getElementById('gameStage');
+
+    const GRAVITY = 0.28;
+    const FLAP = -5.8;
+    const PIPE_GAP = 145;
+    const PIPE_W = 52;
+    const PIPE_SPEED = 2.6;
+    const PIPE_INTERVAL = 95;
+    const SEA_H = 24;
+
+    let player, pipes, clouds, particles, frame, score, best = 0, state; // 'ready' | 'playing' | 'over'
+    let shakeFrame = 0;
+
+    function reset(){
+      player = { x: 65, y: H / 2, vy: 0, r: 12 };
+      pipes = [];
+      clouds = [];
+      particles = [];
+      frame = 0;
+      score = 0;
+      state = 'ready';
+      shakeFrame = 0;
+      updateScore();
+      msgEl.textContent = 'TAP / CLICK / SPACE TO FLY';
+      
+      // Prefill a few background clouds
+      for(let i=0; i<3; i++) {
+        clouds.push({ x: Math.random()*W, y: 40 + Math.random()*120, w: 40+Math.random()*40, speed: 0.4 + Math.random()*0.4 });
+      }
+    }
+
+    function updateScore(){
+      scoreEl.textContent = `SCORE ${score} · BEST ${best}`;
+    }
+
+    function flap(){
+      if (state === 'ready'){ state = 'playing'; msgEl.textContent = ''; return; }
+      if (state === 'over'){ reset(); state = 'playing'; msgEl.textContent = ''; return; }
+      player.vy = FLAP;
+      
+      // Emit burst of heart particles on flap
+      const symbols = ['❤️', '✨', '💖'];
+      for(let i=0; i<5; i++){
+        particles.push({
+          x: player.x - 5,
+          y: player.y,
+          vx: -2 - Math.random()*2,
+          vy: -1 + Math.random()*2,
+          alpha: 1,
+          size: 10 + Math.random()*8,
+          sym: symbols[Math.floor(Math.random()*symbols.length)]
+        });
+      }
+    }
+
+    function spawnPipe(){
+      const margin = 45;
+      const gapY = margin + Math.random() * (H - SEA_H - margin * 2 - PIPE_GAP);
+      pipes.push({ x: W + PIPE_W, gapY, passed: false });
+    }
+
+    function update(){
+      frame++;
+      
+      // Background clouds loop
+      if (frame % 120 === 0) {
+        clouds.push({ x: W + 60, y: 30 + Math.random()*130, w: 50 + Math.random()*40, speed: 0.3 + Math.random()*0.5 });
+      }
+      clouds.forEach(c => c.x -= c.speed);
+      clouds = clouds.filter(c => c.x > -c.w);
+
+      if (state !== 'playing') return;
+
+      player.vy += GRAVITY;
+      player.y += player.vy;
+
+      // Handle custom particle trail physics
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.025;
+      });
+      particles = particles.filter(p => p.alpha > 0);
+
+      if (frame % PIPE_INTERVAL === 0) spawnPipe();
+      pipes.forEach(p => p.x -= PIPE_SPEED);
+      while (pipes.length && pipes[0].x < -PIPE_W) pipes.shift();
+
+      pipes.forEach(p => {
+        if (!p.passed && p.x + PIPE_W < player.x){
+          p.passed = true;
+          score++;
+          updateScore();
+        }
+        const withinX = player.x + player.r > p.x && player.x - player.r < p.x + PIPE_W;
+        const hitsGap = player.y - player.r < p.gapY || player.y + player.r > p.gapY + PIPE_GAP;
+        if (withinX && hitsGap) gameOver();
+      });
+
+      if (player.y + player.r > H - SEA_H || player.y - player.r < 0) gameOver();
+    }
+
+    function gameOver(){
+      state = 'over';
+      shakeFrame = 15; // Triggers screen shake effect
+      best = Math.max(best, score);
+      updateScore();
+      msgEl.textContent = 'LOST IN THE DISTANCE — TAP TO RETRY';
+    }
+
+    function getProgressStatus() {
+      if (score === 0) return "DEPARTING UGALINGAN 🛫";
+      if (score < 4) return "CROSSING THE SEA 🌊";
+      if (score < 8) return "NEARING NEGROS OCCIDENTAL 🗺️";
+      if (score < 12) return "ENTERING BACOLOD AIRSPACE 🛬";
+      return "ARRIVED IN YOUR HEART 💖";
+    }
+
+    function draw(){
+      ctx.save();
+      // Apply screen shake on impact
+      if (shakeFrame > 0) {
+        const dx = (Math.random() - 0.5) * 6;
+        const dy = (Math.random() - 0.5) * 6;
+        ctx.translate(dx, dy);
+        shakeFrame--;
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Gradient Sky backdrop
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#241B3D');
+      sky.addColorStop(0.6, '#1B1338');
+      sky.addColorStop(1, '#0A0714');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Render Parallax Clouds
+      ctx.fillStyle = 'rgba(165, 148, 249, 0.12)';
+      clouds.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.w * 0.4, 0, Math.PI * 2);
+        ctx.arc(c.x + c.w * 0.3, c.y - c.w * 0.1, c.w * 0.35, 0, Math.PI * 2);
+        ctx.arc(c.x + c.w * 0.6, c.y, c.w * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Render Obstacle Pillars with Neon Styling
+      pipes.forEach(p => {
+        // Upper Column Gradient
+        let gradTop = ctx.createLinearGradient(p.x, 0, p.x + PIPE_W, 0);
+        gradTop.addColorStop(0, '#A594F9');
+        gradTop.addColorStop(1, '#6E5BC4');
+        ctx.fillStyle = gradTop;
+        ctx.fillRect(p.x, 0, PIPE_W, p.gapY);
+        
+        // Lower Column Gradient
+        let gradBot = ctx.createLinearGradient(p.x, p.gapY + PIPE_GAP, p.x + PIPE_W, 0);
+        gradBot.addColorStop(0, '#FF6F91');
+        gradBot.addColorStop(1, '#B8425E');
+        ctx.fillStyle = gradBot;
+        ctx.fillRect(p.x, p.gapY + PIPE_GAP, PIPE_W, H - SEA_H - (p.gapY + PIPE_GAP));
+        
+        // Pillar Lip highlights
+        ctx.fillStyle = '#EDEAFB';
+        ctx.fillRect(p.x - 2, p.gapY - 8, PIPE_W + 4, 8);
+        ctx.fillRect(p.x - 2, p.gapY + PIPE_GAP, PIPE_W + 4, 8);
+      });
+
+      // Render interactive particles
+      particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.font = `${p.size}px serif`;
+        ctx.fillText(p.sym, p.x, p.y);
+        ctx.restore();
+      });
+
+      // Render animated Sea line
+      ctx.fillStyle = '#0F0A22';
+      ctx.fillRect(0, H - SEA_H, W, SEA_H);
+      ctx.strokeStyle = 'rgba(255, 111, 145, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const waveOffset = (frame * 0.8) % 16;
+      for (let x = -16; x <= W + 16; x += 16){
+        ctx.lineTo(x + waveOffset, H - SEA_H - (frame % 20 > 10 ? 3 : 0));
+      }
+      ctx.stroke();
+
+      // Render Avatar Letter
+      ctx.save();
+      ctx.translate(player.x, player.y);
+      const angle = Math.max(-0.4, Math.min(0.8, player.vy / 9));
+      ctx.rotate(angle);
+      ctx.font = '28px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💌', 0, 0);
+      ctx.restore();
+
+      // Top Navigation HUD Data
+      ctx.fillStyle = 'rgba(255, 200, 87, 0.85)';
+      ctx.font = '7px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(getProgressStatus(), W / 2, 22);
+
+      if (state === 'ready'){
+        ctx.fillStyle = '#EDEAFB';
+        ctx.font = '8px "Press Start 2P", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('UGALINGAN', 12, 42);
+        ctx.textAlign = 'right';
+        ctx.fillText('BACOLOD', W - 12, 42);
+      }
+      ctx.restore();
+    }
+
+    function loop(){
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener('mousedown', flap);
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); flap(); }, { passive: false });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && gameStage.classList.contains('show')){
+        e.preventDefault();
+        flap();
+      }
+    });
+
+    reset();
+    loop();
+  })();
+
+  // ---------- Boss Battle Level 2 Mini Game ----------
+  (() => {
+    const startBtn = document.getElementById('startBossBtn');
+    const gameContainer = document.getElementById('bossGameContainer');
+    const cakeSection = document.getElementById('cakeSection');
+    const canvas = document.getElementById('bossCanvas');
+    if (!canvas || !startBtn) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const msgEl = document.getElementById('bossGameMsg');
+
+    let state = 'init'; 
+    let playerX = W / 2;
+    let boss = { x: W / 2, y: 45, dx: 2, hp: 6, maxHp: 6, emoji: '😤' };
+    let bullets = [];
+    let bossBullets = [];
+    let lastShot = 0;
+    let lastBossShot = 0;
+
+    startBtn.addEventListener('click', () => {
+      cakeSection.style.display = 'none';
+      gameContainer.style.display = 'block';
+      startBtn.style.display = 'none';
+      resetGame();
+    });
+
+    function resetGame() {
+      state = 'playing';
+      playerX = W / 2;
+      boss = { x: W / 2, y: 45, dx: 1.8, hp: 6, maxHp: 6, emoji: '😤' };
+      bullets = [];
+      bossBullets = [];
+      msgEl.textContent = 'HOLD & SLIDE TO SHOOT LOVE!';
+    }
+
+    function handleInput(clientX) {
+      if (state !== 'playing') return;
+      const rect = canvas.getBoundingClientRect();
+      playerX = clientX - rect.left;
+      if (playerX < 16) playerX = 16;
+      if (playerX > W - 16) playerX = W - 16;
+
+      const now = Date.now();
+      if (now - lastShot > 280) { 
+        bullets.push({ x: playerX, y: H - 40 });
+        lastShot = now;
+      }
+    }
+
+    canvas.addEventListener('mousemove', (e) => handleInput(e.clientX));
+    canvas.addEventListener('touchmove', (e) => {
+      if(e.touches[0]) handleInput(e.touches[0].clientX);
+    }, { passive: true });
+    
+    canvas.addEventListener('click', (e) => {
+      if (state === 'over' || state === 'won') resetGame();
+      else handleInput(e.clientX);
+    });
+    canvas.addEventListener('touchstart', (e) => {
+      if (state === 'over' || state === 'won') resetGame();
+      else if (e.touches[0]) handleInput(e.touches[0].clientX);
+    }, { passive: true });
+
+    function update() {
+      if (state !== 'playing') return;
+
+      boss.x += boss.dx;
+      if (boss.x > W - 20 || boss.x < 20) boss.dx *= -1;
+
+      const now = Date.now();
+      if (now - lastBossShot > 1000) {
+        const triggers = ['💢', '🦖', '😤', '🙄'];
+        const randomTrigger = triggers[Math.floor(Math.random() * triggers.length)];
+        bossBullets.push({ x: boss.x, y: boss.y + 15, emoji: randomTrigger });
+        lastBossShot = now;
+      }
+
+      bullets.forEach((b, idx) => {
+        b.y -= 4.5;
+        if (b.y < boss.y + 15 && b.y > boss.y - 15 && b.x > boss.x - 20 && b.x < boss.x + 20) {
+          bullets.splice(idx, 1);
+          boss.hp--;
+          if (boss.hp <= 0) {
+            state = 'won';
+            boss.emoji = '🥰';
+            msgEl.textContent = 'WIN! SHE IS SWEET & LOVING NOW! ❤️';
+          }
+        }
+      });
+      bullets = bullets.filter(b => b.y > 0);
+
+      bossBullets.forEach((bb, idx) => {
+        bb.y += 2.2;
+        if (bb.y > H - 35 && bb.y < H - 10 && bb.x > playerX - 16 && bb.x < playerX + 16) {
+          bossBullets.splice(idx, 1);
+          state = 'over';
+          msgEl.textContent = 'HIT BY CRANKINESS! TAP TO REMATCH';
+        }
+      });
+      bossBullets = bossBullets.filter(bb => bb.y < H);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      if (state === 'playing' || state === 'won' || state === 'over') {
+        if (state !== 'won') {
+          ctx.fillStyle = '#392A5C';
+          ctx.fillRect(W / 2 - 40, 15, 80, 6);
+          ctx.fillStyle = 'var(--coral)';
+          ctx.fillRect(W / 2 - 40, 15, (boss.hp / boss.maxHp) * 80, 6);
+        }
+
+        ctx.font = '26px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(boss.emoji, boss.x, boss.y);
+
+        if (state !== 'won') {
+          ctx.fillText('🧔', playerX, H - 24);
+        } else {
+          ctx.fillText('👩‍❤️‍👨', W / 2, H - 30);
+        }
+
+        ctx.font = '16px serif';
+        bullets.forEach(b => ctx.fillText('❤️', b.x, b.y));
+        bossBullets.forEach(bb => ctx.fillText(bb.emoji, bb.x, bb.y));
+      }
+
+      ctx.fillStyle = '#EDEAFB';
+      ctx.textAlign = 'center';
+      if (state === 'won') {
+        ctx.fillStyle = 'var(--gold)';
+        ctx.font = '10px "Press Start 2P", monospace';
+        ctx.fillText('BOSS TAMED! 💖', W / 2, H / 2 + 10);
+      } else if (state === 'over') {
+        ctx.fillStyle = 'var(--coral)';
+        ctx.font = '10px "Press Start 2P", monospace';
+        ctx.fillText('GAME OVER', W / 2, H / 2 + 10);
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+</script>
+
+</body>
+</html>
